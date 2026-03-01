@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZELS DEV - ULTIMATE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: transparent;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        /* ==================== LOGIN SCREEN WITH GLOW EFFECT ==================== */
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0000 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000000;
+            animation: bgPulse 3s infinite;
+        }
+        
+        @keyframes bgPulse {
+            0% { background: radial-gradient(circle at center, #1a0000 0%, #000000 100%); }
+            50% { background: radial-gradient(circle at center, #330000 0%, #1a0000 100%); }
+            100% { background: radial-gradient(circle at center, #1a0000 0%, #000000 100%); }
+        }
+        
+        .login-box {
+            background: rgba(10, 0, 0, 0.9);
+            border: 3px solid #ff0000;
+            border-radius: 40px;
+            padding: 35px;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 0 100px #ff0000, 0 0 200px #ff0000 inset;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-top: 5px solid #ff5555;
+            border-left: 5px solid #ff5555;
+            animation: boxGlow 2s infinite;
+        }
+        
+        @keyframes boxGlow {
+            0% { box-shadow: 0 0 50px #ff0000, 0 0 100px #ff0000 inset; }
+            50% { box-shadow: 0 0 100px #ff5500, 0 0 150px #ff5500 inset; }
+            100% { box-shadow: 0 0 50px #ff0000, 0 0 100px #ff0000 inset; }
+        }
+        
+        .login-box h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px red, 0 0 40px red, 0 0 60px red;
+            letter-spacing: 2px;
+        }
+        
+        .login-box h2 {
+            color: #ffaaaa;
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px red;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff5555;
+            border-radius: 60px;
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            outline: none;
+            box-shadow: 0 0 30px red;
+            transition: 0.3s;
+            letter-spacing: 3px;
+        }
+        
+        .login-box input:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 50px red, 0 0 100px red;
+            transform: scale(1.02);
+        }
+        
+        .login-box button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(145deg, #ff0000, #990000);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 40px red;
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .login-box button:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 80px red;
+        }
+        
+        #errorMsg {
+            color: #ff5555;
+            margin-top: 20px;
+            font-size: 16px;
+            min-height: 20px;
+            text-shadow: 0 0 10px red;
+        }
+        
+        /* ==================== START BUTTON AFTER KEY ==================== */
+        #startScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0000 0%, #000000 100%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2500000;
+        }
+        
+        .start-box {
+            background: rgba(10, 0, 0, 0.95);
+            border: 3px solid #ff0000;
+            border-radius: 50px;
+            padding: 40px;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 0 150px red;
+            text-align: center;
+            animation: startPulse 2s infinite;
+        }
+        
+        @keyframes startPulse {
+            0% { box-shadow: 0 0 50px red; }
+            50% { box-shadow: 0 0 150px red, 0 0 200px orange; }
+            100% { box-shadow: 0 0 50px red; }
+        }
+        
+        .start-box h1 {
+            color: white;
+            font-size: 38px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px red;
+        }
+        
+        .start-box p {
+            color: #ffaaaa;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        #startModBtn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(145deg, #ff5500, #ff0000);
+            border: none;
+            border-radius: 80px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 0 60px red;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: btnGlow 1.5s infinite;
+        }
+        
+        @keyframes btnGlow {
+            0% { box-shadow: 0 0 30px red; }
+            50% { box-shadow: 0 0 80px red, 0 0 120px orange; transform: scale(1.05); }
+            100% { box-shadow: 0 0 30px red; }
+        }
+        
+        #startModBtn:active {
+            transform: scale(0.95);
+        }
+        
+        /* ==================== MAIN MOD MENU ==================== */
+        #mainContent {
+            display: none;
+            height: 100vh;
+            background: transparent;
+        }
+        
+        /* FLOATING LOGO */
+        #floatingCombo {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 999999;
+            filter: drop-shadow(0 0 20px red);
+            cursor: grab;
+        }
+        
+        #comboCloseBtn {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #ff3333, #990000);
+            border: 3px solid white;
+            border-right: none;
+            border-radius: 45px 0 0 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        #comboLogo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #ff0000, #cc0000);
+            border: 4px solid white;
+            border-left: 2px solid white;
+            border-radius: 0 45px 45px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+            animation: logoPulse 1.5s infinite;
+        }
+        
+        @keyframes logoPulse {
+            0% { box-shadow: 3px 0 30px red; }
+            50% { box-shadow: 3px 0 70px red, 0 0 50px orange; transform: scale(1.05); }
+            100% { box-shadow: 3px 0 30px red; }
+        }
+        
+        /* MOD MENU PANEL */
+        #modPanel {
+            position: fixed;
+            top: 190px;
+            left: 20px;
+            width: 300px;
+            background: rgba(20, 0, 0, 0.98);
+            border: 3px solid #ff0000;
+            border-radius: 25px;
+            padding: 20px;
+            z-index: 1000000;
+            box-shadow: 0 0 80px red, inset 0 0 30px #ff000066;
+            color: white;
+            display: none;
+            backdrop-filter: blur(20px);
+            border-top: 5px solid #ff5555;
+            border-left: 5px solid #ff5555;
+        }
+        
+        #panelDragHandle {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: transparent;
+            cursor: move;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff5555;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .panel-header h2 {
+            color: red;
+            font-size: 24px;
+            text-shadow: 0 0 15px red;
+        }
+        
+        .panel-close-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 15px red;
+        }
+        
+        .menu-category {
+            color: #ffaaaa;
+            font-size: 16px;
+            margin: 15px 0 8px;
+            border-left: 5px solid red;
+            padding-left: 10px;
+            text-shadow: 0 0 10px red;
+        }
+        
+        .menu-item {
+            background: #1f1f1f;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 8px solid #ff0000;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            border: 1px solid #ff5555;
+            box-shadow: 0 4px 0 #330000;
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(90deg, #330000, #1f0000);
+            border-left: 15px solid #ff0000;
+            box-shadow: 0 0 30px red;
+        }
+        
+        .toggle-switch {
+            width: 60px;
+            height: 28px;
+            background: #333;
+            border-radius: 30px;
+            position: relative;
+            border: 2px solid #ff5555;
+        }
+        
+        .toggle-switch.active {
+            background: #ff0000;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.2s;
+        }
+        
+        .toggle-switch.active::after {
+            left: 34px;
+            background: #ffff00;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #1f1f1f;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid red;
+            margin: 15px 0;
+        }
+        
+        input[type=range] {
+            flex: 1;
+            height: 8px;
+            background: #333;
+            border-radius: 10px;
+            -webkit-appearance: none;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            background: red;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 15px red;
+            cursor: pointer;
+        }
+        
+        .value-badge {
+            background: red;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+            border: 2px solid white;
+            box-shadow: 0 0 15px red;
+        }
+        
+        .status-bar {
+            margin-top: 20px;
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #ff5555;
+            font-size: 12px;
+            max-height: 100px;
+            overflow-y: auto;
+            color: #00ff00;
+            font-family: monospace;
+            box-shadow: inset 0 0 20px black;
+        }
+        
+        .footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #ff5555;
+            border-top: 1px dashed #ff5555;
+            padding-top: 10px;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: red;
+            font-size: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .loader {
+            border: 8px solid #333;
+            border-top: 8px solid red;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 30px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loader"></div>
+    <div id="loadingText">LOADING...</div>
+</div>
+
+<!-- LOGIN SCREEN (GLOW EFFECT) -->
+<div id="loginScreen">
+    <div class="login-box">
+        <h1>😈 ZELS DEV</h1>
+        <h2>ENTER AUTHENTICATION KEY</h2>
+        <input type="password" id="keyInput" placeholder="••••••" maxlength="10" inputmode="numeric">
+        <button onclick="checkKey()">UNLOCK</button>
+        <div id="errorMsg"></div>
+    </div>
+</div>
+
+<!-- START SCREEN (MUNCUL SETELAH KEY BENAR) -->
+<div id="startScreen">
+    <div class="start-box">
+        <h1>😈 WELCOME</h1>
+        <p>Key verified successfully!</p>
+        <button id="startModBtn" onclick="startModMenu()">🚀 START MOD MENU</button>
+    </div>
+</div>
+
+<!-- MAIN MOD MENU CONTENT -->
+<div id="mainContent">
+    <div id="floatingCombo">
+        <div id="comboCloseBtn" onclick="toggleScript()">✕</div>
+        <div id="comboLogo" onclick="toggleMenu()">😈</div>
+    </div>
+
+    <div id="modPanel">
+        <div id="panelDragHandle"></div>
+        <div class="panel-header">
+            <h2>😈 ZELS DEV</h2>
+            <button class="panel-close-btn" onclick="hideMenuOnly()">✕</button>
+        </div>
+        
+        <div class="menu-category">🎯 AIMBOT PREMIUM</div>
+        
+        <div class="menu-item" id="aimLockItem" onclick="toggleFeature('aimLock')">
+            <span>💀 AIM LOCK KEPALA</span>
+            <div class="toggle-switch" id="aimLockSwitch"></div>
+        </div>
+        
+        <div class="menu-item" id="bodyHsItem" onclick="toggleFeature('bodyHs')">
+            <span>🔥 BODY + HEADSHOT</span>
+            <div class="toggle-switch" id="bodyHsSwitch"></div>
+        </div>
+        
+        <div class="menu-item" id="aimRedItem" onclick="toggleFeature('aimRed')">
+            <span>🔴 AIM MERAH BODY</span>
+            <div class="toggle-switch" id="aimRedSwitch"></div>
+        </div>
+        
+        <div class="menu-category">⚡ HS ACCURACY</div>
+        
+        <div class="slider-container">
+            <span>🎯</span>
+            <input type="range" id="hsSlider" min="0" max="100" value="70" oninput="updateHS(this.value)">
+            <span class="value-badge" id="hsValue">70%</span>
+        </div>
+        
+        <div class="menu-category">🛡️ ANTI-BAN SYSTEM</div>
+        
+        <div class="menu-item" id="antibanItem" onclick="toggleFeature('antiban')">
+            <span>🔰 BYPASS GARENA</span>
+            <div class="toggle-switch active" id="antibanSwitch"></div>
+        </div>
+        
+        <div class="menu-item" id="hideScannerItem" onclick="toggleFeature('hideScanner')">
+            <span>🕵️ HIDE MEMORY SCANNER</span>
+            <div class="toggle-switch active" id="hideScannerSwitch"></div>
+        </div>
+        
+        <div class="status-bar" id="statusLog">
+            [SYSTEM] ZELS DEV ULTIMATE<br>
+            [KEY] 301123<br>
+        </div>
+        
+        <div class="footer">
+            © ZELS DEVELOPER • BACKGROUND MODE
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================== CONFIG ====================
+const VALID_KEY = "301123";
+let features = {
+    aimLock: false,
+    bodyHs: false,
+    aimRed: false,
+    antiban: true,
+    hideScanner: true
+};
+let scriptActive = true;
+let hsAccuracy = 70;
+
+// Load saved state
+try {
+    let saved = localStorage.getItem('zels_features');
+    if (saved) features = JSON.parse(saved);
+    let savedHs = localStorage.getItem('zels_hs');
+    if (savedHs) {
+        hsAccuracy = parseInt(savedHs);
+        document.getElementById('hsSlider').value = hsAccuracy;
+        document.getElementById('hsValue').innerText = hsAccuracy + '%';
+    }
+} catch(e) {}
+
+// ==================== VOICE FEEDBACK (GOOGLE UK FEMALE) ====================
+function speak(text) {
+    try {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            let utterance = new SpeechSynthesisUtterance(text);
+            
+            // Cari suara Google UK English Female
+            let voices = window.speechSynthesis.getVoices();
+            let ukFemale = voices.find(voice => 
+                voice.name.includes('Google UK English Female') || 
+                voice.name.includes('UK English Female') ||
+                voice.lang === 'en-GB'
+            );
+            
+            if (ukFemale) {
+                utterance.voice = ukFemale;
+            } else {
+                // Fallback ke suara Inggris default
+                utterance.lang = 'en-GB';
+            }
+            
+            utterance.rate = 0.9;
+            utterance.pitch = 1.2;
+            utterance.volume = 1;
+            window.speechSynthesis.speak(utterance);
+            console.log('SPEAK: ' + text);
+        }
+    } catch(e) {
+        console.log('Voice error: ' + e);
+    }
+}
+
+// Load voices (butuh waktu)
+window.speechSynthesis.onvoiceschanged = function() {
+    console.log('Voices loaded');
+};
+
+// ==================== LOADING ====================
+function showLoading(msg, duration) {
+    return new Promise(resolve => {
+        document.getElementById('loadingOverlay').style.display = 'flex';
+        document.getElementById('loadingText').innerText = msg;
+        setTimeout(() => {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            resolve();
+        }, duration);
+    });
+}
+
+// ==================== LOG ====================
+function addLog(msg) {
+    let log = document.getElementById('statusLog');
+    let time = new Date().toLocaleTimeString();
+    log.innerHTML = '[' + time + '] ' + msg + '<br>' + log.innerHTML;
+    if (log.children.length > 6) log.removeChild(log.lastChild);
+}
+
+// ==================== KEY CHECK ====================
+async function checkKey() {
+    let key = document.getElementById('keyInput').value;
+    if (key === VALID_KEY) {
+        // Key benar - sembunyikan login, tampilkan start screen
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('startScreen').style.display = 'flex';
+        
+        // Suara key benar (Inggris cewe)
+        speak('Key accepted');
+        
+        await showLoading('KEY VERIFIED', 1500);
+        addLog('✅ Key 301123 verified');
+    } else {
+        // Key salah
+        document.getElementById('errorMsg').innerText = '❌ INVALID KEY!';
+        speak('Wrong key');
+        
+        // Efek goyang
+        document.querySelector('.login-box').style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            document.querySelector('.login-box').style.animation = 'boxGlow 2s infinite';
+        }, 500);
+    }
+}
+
+// Efek shake untuk key salah
+const style = document.createElement('style');
+style.innerHTML = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+        20%, 40%, 60%, 80% { transform: translateX(10px); }
+    }
+`;
+document.head.appendChild(style);
+
+// ==================== START MOD MENU ====================
+async function startModMenu() {
+    // Sembunyikan start screen
+    document.getElementById('startScreen').style.display = 'none';
+    
+    // Tampilkan main content
+    document.getElementById('mainContent').style.display = 'block';
+    
+    // Loading dan suara
+    await showLoading('STARTING MOD MENU...', 2000);
+    speak('ezel mods activated');
+    
+    addLog('🚀 Mod menu started');
+    addLog('✅ Background service active');
+    
+    // Update toggles
+    updateToggles();
+    
+    // Simulasi inject ke FreeFire
+    setTimeout(() => {
+        addLog('✅ Injected to FreeFire Max');
+    }, 1000);
+}
+
+// ==================== FEATURE TOGGLE ====================
+function toggleFeature(feat) {
+    if (!scriptActive) {
+        addLog('⚠️ Script disabled. Press ✕ on logo to enable');
+        return;
+    }
+    
+    features[feat] = !features[feat];
+    let sw = document.getElementById(feat + 'Switch');
+    let it = document.getElementById(feat + 'Item');
+    
+    if (features[feat]) {
+        sw.classList.add('active');
+        if (it) it.classList.add('active');
+    } else {
+        sw.classList.remove('active');
+        if (it) it.classList.remove('active');
+    }
+    
+    // Handle conflicting features
+    if (feat === 'aimLock' && features[feat]) {
+        features.bodyHs = false; features.aimRed = false;
+        document.getElementById('bodyHsSwitch').classList.remove('active');
+        document.getElementById('aimRedSwitch').classList.remove('active');
+        document.getElementById('bodyHsItem').classList.remove('active');
+        document.getElementById('aimRedItem').classList.remove('active');
+    } else if (feat === 'bodyHs' && features[feat]) {
+        features.aimLock = false; features.aimRed = false;
+        document.getElementById('aimLockSwitch').classList.remove('active');
+        document.getElementById('aimRedSwitch').classList.remove('active');
+        document.getElementById('aimLockItem').classList.remove('active');
+        document.getElementById('aimRedItem').classList.remove('active');
+    } else if (feat === 'aimRed' && features[feat]) {
+        features.aimLock = false; features.bodyHs = false;
+        document.getElementById('aimLockSwitch').classList.remove('active');
+        document.getElementById('bodyHsSwitch').classList.remove('active');
+        document.getElementById('aimLockItem').classList.remove('active');
+        document.getElementById('bodyHsItem').classList.remove('active');
+    }
+    
+    let names = {
+        aimLock: 'AIM LOCK KEPALA',
+        bodyHs: 'BODY + HEADSHOT',
+        aimRed: 'AIM MERAH BODY',
+        antiban: 'BYPASS GARENA',
+        hideScanner: 'HIDE SCANNER'
+    };
+    
+    addLog((features[feat] ? '✅' : '❌') + ' ' + names[feat]);
+    
+    // Voice feedback
+    if (features[feat]) {
+        speak('ezel mods activated');
+    } else {
+        speak('ezel mods deactivated');
+    }
+    
+    // Save state
+    localStorage.setItem('zels_features', JSON.stringify(features));
+}
+
+// ==================== HS SLIDER ====================
+function updateHS(val) {
+    hsAccuracy = val;
+    document.getElementById('hsValue').innerText = val + '%';
+    addLog('⚡ HS Accuracy: ' + val + '%');
+    localStorage.setItem('zels_hs', val);
+}
+
+// ==================== MENU CONTROL ====================
+function toggleMenu() {
+    if (!scriptActive) {
+        addLog('⚠️ Script disabled');
+        return;
+    }
+    
+    let panel = document.getElementById('modPanel');
+    let logo = document.getElementById('floatingCombo').getBoundingClientRect();
+    
+    panel.style.top = (logo.bottom + 10) + 'px';
+    panel.style.left = logo.left + 'px';
+    
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+}
+
+function hideMenuOnly() {
+    document.getElementById('modPanel').style.display = 'none';
+}
+
+// ==================== SCRIPT TOGGLE (Tombol ✕ di logo) ====================
+async function toggleScript() {
+    scriptActive = !scriptActive;
+    document.getElementById('modPanel').style.display = 'none';
+    
+    if (scriptActive) {
+        await showLoading('ENABLING SCRIPT...', 1000);
+        addLog('✅ Script ENABLED');
+        speak('ezel mods activated');
+        updateToggles();
+    } else {
+        await showLoading('DISABLING SCRIPT...', 1000);
+        addLog('❌ Script DISABLED');
+        speak('ezel mods deactivated');
+        // Reset all toggle visuals
+        document.querySelectorAll('.toggle-switch').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    }
+}
+
+function updateToggles() {
+    for (let feat in features) {
+        let sw = document.getElementById(feat + 'Switch');
+        let it = document.getElementById(feat + 'Item');
+        if (features[feat]) {
+            if (sw) sw.classList.add('active');
+            if (it) it.classList.add('active');
+        }
+    }
+}
+
+// ==================== DRAGGABLE LOGO ====================
+let combo = document.getElementById('floatingCombo');
+let isDragging = false;
+let startX, startY, startLeft, startTop;
+
+combo.addEventListener('touchstart', (e) => {
+    let touch = e.touches[0];
+    let rect = combo.getBoundingClientRect();
+    startX = touch.clientX;
+    startY = touch.clientY;
+    startLeft = rect.left;
+    startTop = rect.top;
+    isDragging = true;
+});
+
+combo.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    let touch = e.touches[0];
+    combo.style.left = (startLeft + (touch.clientX - startX)) + 'px';
+    combo.style.top = (startTop + (touch.clientY - startY)) + 'px';
+    combo.style.right = 'auto';
+    combo.style.bottom = 'auto';
+    document.getElementById('modPanel').style.display = 'none';
+});
+
+combo.addEventListener('touchend', () => isDragging = false);
+
+// ==================== DRAGGABLE PANEL ====================
+let panel = document.getElementById('modPanel');
+let panelDragHandle = document.getElementById('panelDragHandle');
+let panelStartX, panelStartY, panelStartLeft, panelStartTop;
+let isDraggingPanel = false;
+
+panelDragHandle.addEventListener('touchstart', (e) => {
+    let touch = e.touches[0];
+    let rect = panel.getBoundingClientRect();
+    panelStartX = touch.clientX;
+    panelStartY = touch.clientY;
+    panelStartLeft = rect.left;
+    panelStartTop = rect.top;
+    isDraggingPanel = true;
+    e.stopPropagation();
+});
+
+panelDragHandle.addEventListener('touchmove', (e) => {
+    if (!isDraggingPanel) return;
+    e.preventDefault();
+    let touch = e.touches[0];
+    panel.style.left = (panelStartLeft + (touch.clientX - panelStartX)) + 'px';
+    panel.style.top = (panelStartTop + (touch.clientY - panelStartY)) + 'px';
+});
+
+panelDragHandle.addEventListener('touchend', () => isDraggingPanel = false);
+
+// ==================== INIT ====================
+window.onload = function() {
+    addLog('🔐 Enter key: 301123');
+    
+    // Set initial active toggles
+    document.getElementById('antibanSwitch').classList.add('active');
+    document.getElementById('hideScannerSwitch').classList.add('active');
+    document.getElementById('antibanItem').classList.add('active');
+    document.getElementById('hideScannerItem').classList.add('active');
+    
+    // Keep alive - prevent screen sleep
+    setInterval(() => {
+        if (scriptActive) {
+            // Ping to keep alive
+            localStorage.setItem('zels_heartbeat', Date.now());
+        }
+    }, 10000);
+};
+
+// Prevent touch events from bubbling
+document.body.addEventListener('touchmove', (e) => {
+    if (isDragging || isDraggingPanel) {
+        e.preventDefault();
+    }
+}, { passive: false });
+</script>
+</body>
+</html>
